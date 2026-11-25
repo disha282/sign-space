@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign-Space | Outdoor Advertising</title>
+<meta name="description" content="Sign-Space is an outdoor advertising company in India: hoardings, LED screens, bus shelters, police booths, pole kiosks and unipoles.">
+<link rel="icon" type="image/svg+xml" href="emblem.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --wine:#5C1420; --wine-deep:#3D0C15; --wine-soft:#7A2A36;
+    --ivory:#F4EDE3; --paper:#FBF8F3; --ink:#2B1B1D;
+    --muted:#7B6B69; --line:rgba(92,20,32,.16); --line-strong:rgba(92,20,32,.35);
+    --display:"Marcellus", "Cormorant Garamond", Georgia, serif;
+    --serif:"Cormorant Garamond", Georgia, serif;
+    --sans:"Jost", system-ui, sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-weight:300;font-size:17px;line-height:1.7;-webkit-font-smoothing:antialiased}
+  img{display:block;max-width:100%}
+  a{color:inherit;text-decoration:none}
+  ul,ol{list-style:none}
+  .wrap{width:min(1180px,90vw);margin:0 auto}
+  .eyebrow{font-family:var(--serif);font-style:italic;font-size:1.2rem;letter-spacing:.01em;color:var(--wine);font-weight:500}
+  .rule{display:flex;align-items:center;gap:14px}
+  .rule::after{content:"";height:1px;flex:1;background:var(--line)}
+  .star{width:12px;height:12px;flex:none}
+
+  /* Header */
+  header{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .4s,border-color .4s;border-bottom:1px solid transparent}
+  header.scrolled{background:rgba(251,248,243,.92);backdrop-filter:blur(8px);border-color:var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:78px}
+  .brand{display:flex;align-items:center;gap:14px}
+  .brand .em{height:42px;width:auto}
+  .brand .wm{height:17px;width:auto}
+  .nav nav{display:flex;gap:38px;align-items:center}
+  .nav nav a{font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ink);position:relative}
+  .nav nav a:not(.call)::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:1px;background:var(--wine);transform:scaleX(0);transform-origin:left;transition:transform .35s}
+  .nav nav a:not(.call):hover::after{transform:scaleX(1)}
+  .call{border:1px solid var(--wine);color:var(--wine)!important;padding:10px 20px;border-radius:999px;transition:background .3s,color .3s}
+  .call:hover{background:var(--wine);color:var(--ivory)!important}
+
+  /* Hero */
+  .hero{padding:150px 0 0;position:relative;overflow:hidden}
+  .hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:60px;align-items:center}
+  .hero h1{font-family:var(--display);font-weight:400;font-size:clamp(2.7rem,6.2vw,5.4rem);line-height:1.04;color:var(--wine-deep);margin:26px 0 28px;letter-spacing:-.01em}
+  .hero h1 em{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--wine)}
+  .hero p.lead{font-size:1.12rem;max-width:520px;color:#4a3a3b}
+  .actions{display:flex;gap:18px;margin-top:38px;flex-wrap:wrap;align-items:center}
+  .btn{display:inline-flex;align-items:center;gap:12px;padding:15px 28px;border-radius:999px;font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;transition:all .35s}
+  .btn.solid{background:var(--wine);color:var(--ivory)}
+  .btn.solid:hover{background:var(--wine-deep)}
+  .btn.ghost{color:var(--wine);padding-left:0}
+  .btn.ghost span{display:inline-block;transition:transform .35s}
+  .btn.ghost:hover span{transform:translateX(6px)}
+  .arch{position:relative;aspect-ratio:3/4.3;border:1px solid var(--line-strong);border-radius:999px;display:grid;place-items:center;max-width:360px;margin-left:auto;width:100%}
+  .arch::before{content:"";position:absolute;inset:12px;border:1px solid var(--line);border-radius:999px}
+  .arch img{width:46%;opacity:0;animation:rise 1.4s .2s ease forwards}
+  .arch .tag{position:absolute;bottom:-14px;left:50%;transform:translateX(-50%);background:var(--paper);padding:0 16px;font-family:var(--serif);font-style:italic;color:var(--wine);font-size:1.05rem;white-space:nowrap}
+  .hero .arch{border:0}
+  .hero .arch::before{display:none}
+  .hero .arch img{width:64%}
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+  /* Streetscape */
+  .street{margin-top:90px;position:relative}
+  .street svg{width:100%;height:auto;display:block}
+  .street .s{opacity:0;animation:rise 1s ease forwards}
+  .street text{font-family:var(--sans);font-size:11px;letter-spacing:.24em;fill:var(--muted);text-transform:uppercase}
+  .street-caption{display:flex;justify-content:space-between;padding:18px 0 0;font-size:.8rem;color:var(--muted);letter-spacing:.06em}
+
+  /* Statement */
+  .statement{padding:150px 0 130px}
+  .statement-inner{max-width:980px;text-align:center}
+  .statement .eyebrow{margin-bottom:26px}
+  .statement p.big{font-family:var(--serif);font-size:clamp(2rem,4.2vw,3.4rem);line-height:1.25;color:var(--wine-deep);font-weight:400}
+  .statement p.big em{color:var(--wine);}
+
+  /* Formats index */
+  .formats{padding:120px 0;background:var(--ivory);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .section-head{display:flex;flex-direction:column;align-items:center;text-align:center;gap:22px;margin:0 auto 80px;max-width:640px}
+  .section-head h2{font-family:var(--display);font-weight:400;font-size:clamp(2.2rem,4.4vw,3.6rem);line-height:1.05;color:var(--wine-deep);margin-top:14px}
+  .section-head h2 em{font-family:var(--serif);font-style:italic;color:var(--wine)}
+  .section-head p{max-width:520px;color:#4a3a3b}
+  .formats-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:80px;align-items:start}
+  .viewer{position:sticky;top:120px}
+  .viewer .arch{max-width:420px;margin:0 auto;aspect-ratio:3/3.7;background:var(--paper)}
+  .viewer svg{width:72%;height:auto}
+  .viewer svg .fig{display:none}
+  .viewer svg .fig.on{display:inline;animation:rise .6s ease}
+  .viewer .count{text-align:center;margin-top:36px;font-family:var(--serif);font-style:italic;color:var(--wine);font-size:1.1rem}
+  .index-item{display:grid;grid-template-columns:64px 1fr auto;gap:18px;align-items:baseline;padding:30px 0;border-top:1px solid var(--line);cursor:pointer;transition:padding .4s}
+  .index-item:last-child{border-bottom:1px solid var(--line)}
+  .index-item .num{font-family:var(--serif);font-style:italic;color:var(--muted);font-size:1.15rem;transition:color .3s}
+  .index-item h3{font-family:var(--display);font-weight:400;font-size:clamp(1.5rem,2.4vw,2rem);color:var(--ink);line-height:1.15;transition:color .3s}
+  .index-item .desc{grid-column:2/4;max-height:0;overflow:hidden;opacity:0;transition:max-height .5s ease,opacity .4s,margin .4s;color:#4a3a3b;max-width:520px}
+  .index-item .arrow{color:var(--wine);opacity:.35;transition:transform .4s,opacity .3s;font-size:1.2rem}
+  .index-item.active .num,.index-item.active h3{color:var(--wine)}
+  .index-item.active .desc{max-height:200px;opacity:1;margin-top:10px}
+  .index-item.active .arrow{transform:rotate(45deg);opacity:1}
+  .index-item .mini{display:none}
+
+  /* Approach */
+  .approach{background:var(--wine-deep);color:var(--ivory);padding:130px 0;position:relative;overflow:hidden}
+  .approach .eyebrow{color:#d9b9a5}
+  .approach .section-head h2{color:var(--ivory)}
+  .approach .section-head h2 em{color:#e6c9b4}
+  .approach .section-head p{color:rgba(244,237,227,.75)}
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);position:relative}
+  .steps::before{content:"";position:absolute;left:0;right:0;top:9px;height:1px;background:rgba(244,237,227,.22)}
+  .step{padding-right:36px;position:relative}
+  .step .dot{width:19px;height:19px;border-radius:50%;border:1px solid rgba(244,237,227,.55);background:var(--wine-deep);display:grid;place-items:center;margin-bottom:34px}
+  .step .dot::after{content:"";width:5px;height:5px;border-radius:50%;background:#e6c9b4}
+  .step .n{font-family:var(--serif);font-style:italic;color:#d9b9a5;font-size:1.05rem}
+  .step h3{font-family:var(--display);font-weight:400;font-size:1.55rem;margin:6px 0 12px;letter-spacing:.01em}
+  .step p{color:rgba(244,237,227,.72);font-size:.98rem}
+  .approach .ghost-em{position:absolute;right:-60px;bottom:-80px;width:340px;opacity:.06;pointer-events:none}
+
+  /* Quote line */
+  .line-quote{padding:120px 0;text-align:center}
+  .line-quote p{font-family:var(--serif);font-style:italic;font-size:clamp(1.8rem,3.6vw,3rem);color:var(--wine-deep);line-height:1.25;max-width:880px;margin:0 auto}
+  .line-quote .star{margin:0 auto 28px;width:18px;height:18px}
+
+
+  /* Gallery */
+  .gallery{padding:130px 0 40px;scroll-margin-top:40px;overflow-x:clip}
+  .gallery-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;width:calc(100vw - 100px);max-width:1600px;position:relative;left:50%;transform:translateX(-50%)}
+  .gallery-grid figure{margin:0;border-radius:14px;overflow:hidden;aspect-ratio:1/1;background:var(--ivory)}
+  .gallery-grid figure.tall{aspect-ratio:650/758}
+  .gallery-grid img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s ease}
+  .gallery-grid figure:hover img{transform:scale(1.03)}
+  @media (max-width:760px){.gallery-grid{width:calc(100vw - 32px);gap:14px}}
+  @media (max-width:560px){.gallery-grid{grid-template-columns:1fr;gap:16px}.gallery-grid figure.tall{aspect-ratio:1/1}.gallery{padding:90px 0 20px}}
+
+  /* Contact */
+  .contact{padding:130px 0 130px}
+  .contact-card{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line-strong);border-radius:4px;overflow:hidden;background:var(--paper)}
+  .contact-left{padding:64px;border-right:1px solid var(--line)}
+  .contact-left h2{font-family:var(--display);font-weight:400;font-size:clamp(2rem,3.6vw,3rem);color:var(--wine-deep);line-height:1.08;margin:18px 0 40px}
+  .contact-left h2 em{font-family:var(--serif);font-style:italic;color:var(--wine)}
+  .detail{padding:22px 0;border-top:1px solid var(--line)}
+  .detail:last-of-type{border-bottom:1px solid var(--line)}
+  .detail .label{font-size:.7rem;letter-spacing:.28em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+  .detail .val{font-family:var(--serif);font-size:1.3rem;color:var(--ink);line-height:1.45}
+  .detail .val.phone{font-family:var(--display);font-size:1.75rem;color:var(--wine);letter-spacing:.03em}
+  .contact-left .actions{margin-top:36px}
+  .contact-right{padding:64px;background:var(--ivory);scroll-margin-top:100px}
+  .contact-right h3{font-family:var(--display);font-weight:400;font-size:1.5rem;color:var(--wine-deep);margin-bottom:6px}
+  .contact-right > p{color:#4a3a3b;margin-bottom:30px;font-size:.98rem}
+  .field{margin-bottom:22px}
+  .field label{display:block;font-size:.7rem;letter-spacing:.28em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+  .field input,.field select,.field textarea{width:100%;font:inherit;font-weight:300;font-size:1rem;color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--line-strong);padding:10px 0;outline:none;border-radius:0;transition:border-color .3s;appearance:none;-webkit-appearance:none}
+  .field select{background-image:linear-gradient(45deg,transparent 50%,var(--wine) 50%),linear-gradient(135deg,var(--wine) 50%,transparent 50%);background-position:calc(100% - 12px) 55%,calc(100% - 7px) 55%;background-size:5px 5px;background-repeat:no-repeat}
+  .field textarea{resize:vertical;min-height:90px}
+  .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--wine)}
+  .form-note{font-size:.82rem;color:var(--muted);margin-top:14px}
+
+  /* Footer */
+  footer{background:var(--wine);color:var(--ivory);padding:70px 0 40px}
+  .foot{display:flex;justify-content:space-between;align-items:center;gap:40px;flex-wrap:wrap}
+  .foot .wm{height:26px;width:auto}
+  .foot-meta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px;margin-top:50px;padding-top:24px;border-top:1px solid rgba(244,237,227,.2);font-size:.82rem;color:rgba(244,237,227,.7);letter-spacing:.04em}
+  .foot nav{display:flex;gap:30px}
+  .foot nav a{font-size:.75rem;letter-spacing:.22em;text-transform:uppercase;color:rgba(244,237,227,.85)}
+  .foot nav a:hover{color:#fff}
+
+  /* Reveal */
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity 1s ease,transform 1s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  /* Responsive */
+  @media (max-width:960px){
+    .nav nav a:not(.call){display:none}
+    .hero-grid{grid-template-columns:1fr}
+    .hero .arch{display:none}
+    .formats-grid{grid-template-columns:1fr}
+    .viewer{display:none}
+    .index-item .mini{display:block;grid-column:2/4;width:160px;margin-top:14px}
+    .index-item:not(.active) .mini{display:none}
+    .steps{grid-template-columns:1fr 1fr;gap:50px 0}
+    .steps::before{display:none}
+    .contact-card{grid-template-columns:1fr}
+    .contact-left{border-right:0;border-bottom:1px solid var(--line)}
+    .contact-left,.contact-right{padding:40px 28px}
+    .street-caption{flex-direction:column;gap:4px}
+    .street{overflow-x:auto;scrollbar-width:none}
+    .street svg{min-width:860px}
+  }
+  @media (max-width:560px){
+    .brand .wm{display:none}
+    .steps{grid-template-columns:1fr}
+    .index-item{grid-template-columns:44px 1fr auto}
+    .statement{padding:100px 0 90px}
+    .formats,.approach{padding:90px 0}
+  }
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal,.arch img,.street .s{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="spark" viewBox="0 0 20 20"><path d="M10 0 C10.8 7 13 9.2 20 10 C13 10.8 10.8 13 10 20 C9.2 13 7 10.8 0 10 C7 9.2 9.2 7 10 0Z" fill="currentColor"/></symbol>
+
+    <!-- line drawings: viewBox 0 0 200 160, ground at y=150 -->
+    <symbol id="f-hoarding" viewBox="0 0 200 160"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round">
+      <rect x="18" y="28" width="164" height="66"/><rect x="24" y="34" width="152" height="54" stroke-opacity=".45"/>
+      <path d="M48 52h70M48 62h46" stroke-opacity=".55"/><circle cx="146" cy="61" r="12" stroke-opacity=".55"/>
+      <path d="M40 28v-8l-6-4M100 28v-8l-6-4M160 28v-8l-6-4" stroke-opacity=".6"/>
+      <path d="M22 102h156M22 94v8M178 94v8"/><path d="M66 94v56M134 94v56M66 118l68 20M134 118l-68 20" /><path d="M10 150h180" stroke-opacity=".5"/></g></symbol>
+
+    <symbol id="f-led" viewBox="0 0 200 160"><g fill="none" stroke="currentColor" stroke-width="1.4">
+      <rect x="34" y="22" width="132" height="82" rx="2"/><rect x="42" y="30" width="116" height="66" stroke-opacity=".5"/>
+      <g stroke="none" fill="currentColor" opacity=".35"><circle cx="52" cy="40" r="1.4"/><circle cx="62" cy="40" r="1.4"/><circle cx="72" cy="40" r="1.4"/><circle cx="82" cy="40" r="1.4"/><circle cx="92" cy="40" r="1.4"/><circle cx="102" cy="40" r="1.4"/><circle cx="112" cy="40" r="1.4"/><circle cx="122" cy="40" r="1.4"/><circle cx="132" cy="40" r="1.4"/><circle cx="142" cy="40" r="1.4"/><circle cx="152" cy="40" r="1.4"/>
+      <circle cx="52" cy="86" r="1.4"/><circle cx="62" cy="86" r="1.4"/><circle cx="72" cy="86" r="1.4"/><circle cx="82" cy="86" r="1.4"/><circle cx="92" cy="86" r="1.4"/><circle cx="102" cy="86" r="1.4"/><circle cx="112" cy="86" r="1.4"/><circle cx="122" cy="86" r="1.4"/><circle cx="132" cy="86" r="1.4"/><circle cx="142" cy="86" r="1.4"/><circle cx="152" cy="86" r="1.4"/></g>
+      <path d="M62 56h76M62 66h52M62 76h64" stroke-opacity=".7"/>
+      <path d="M84 104v46M116 104v46M76 150h48"/><path d="M10 150h180" stroke-opacity=".5"/></g></symbol>
+
+    <symbol id="f-shelter" viewBox="0 0 200 160"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round">
+      <path d="M14 46h172l-8 10H22z"/><path d="M26 56v94M174 56v94"/>
+      <rect x="36" y="64" width="98" height="58" stroke-opacity=".4"/>
+      <rect x="142" y="62" width="26" height="80"/><rect x="146" y="66" width="18" height="72" fill="currentColor" fill-opacity=".1" stroke-opacity=".5"/>
+      <path d="M44 120h82M50 120v14M120 120v14"/><path d="M10 150h180" stroke-opacity=".5"/></g></symbol>
+
+    <symbol id="f-booth" viewBox="0 0 200 160"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round">
+      <path d="M50 58 100 30l50 28z"/><path d="M96 30v-8h8v8" /><circle cx="100" cy="18" r="3.5" fill="currentColor" fill-opacity=".25"/>
+      <rect x="60" y="58" width="80" height="92"/><rect x="70" y="68" width="60" height="26" stroke-opacity=".5"/><path d="M100 68v26" stroke-opacity=".5"/>
+      <rect x="68" y="104" width="64" height="38" fill="currentColor" fill-opacity=".1"/><path d="M78 118h44M78 128h30" stroke-opacity=".6"/>
+      <path d="M10 150h180" stroke-opacity=".5"/></g></symbol>
+
+    <symbol id="f-pole" viewBox="0 0 200 160"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round">
+      <path d="M100 150V18M100 22c18 0 30 2 40 8"/><path d="M134 30h14l-3 6h-8z"/>
+      <path d="M92 150h16"/>
+      <path d="M78 46h18v62H78z"/><path d="M104 46h18v62h-18z"/>
+      <path d="M78 46h18v62H78z" fill="currentColor" fill-opacity=".1"/><path d="M104 46h18v62h-18z" fill="currentColor" fill-opacity=".1"/>
+      <path d="M82 60h10M82 68h7M108 60h10M108 68h7" stroke-opacity=".6"/>
+      <path d="M96 50h4M96 104h4M100 50h4M100 104h4"/>
+      <path d="M10 150h180" stroke-opacity=".5"/></g></symbol>
+
+    <symbol id="f-unipole" viewBox="0 0 200 160"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round">
+      <rect x="30" y="16" width="140" height="56"/><rect x="36" y="22" width="128" height="44" stroke-opacity=".45"/>
+      <path d="M56 38h60M56 48h38" stroke-opacity=".55"/>
+      <path d="M94 72v78M106 72v78M94 72l-10 6M106 72l10 6"/><path d="M84 150h32"/>
+      <path d="M10 150h180" stroke-opacity=".5"/></g></symbol>
+
+    <symbol id="f-fob" viewBox="0 0 200 160"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round">
+      <path d="M14 34h172M14 34v-8M186 34v-8M14 26h172" stroke-opacity=".6"/><path d="M40 26v8M66 26v8M92 26v8M118 26v8M144 26v8M170 26v8" stroke-opacity=".4"/>
+      <rect x="14" y="34" width="172" height="30"/><rect x="38" y="38" width="124" height="22" fill="currentColor" fill-opacity=".1"/><path d="M52 46h56M52 53h34" stroke-opacity=".6"/>
+      <path d="M18 64v86M34 64v86M166 64v86M182 64v86"/><path d="M18 84l16 14M18 108l16 14M18 132l16 14M182 84l-16 14M182 108l-16 14M182 132l-16 14" stroke-opacity=".5"/>
+      <path d="M10 150h180" stroke-opacity=".5"/></g></symbol>
+    <symbol id="f-flyover" viewBox="0 0 200 160"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round">
+      <path d="M6 18h188M6 30h188"/><path d="M6 14h188" stroke-opacity=".4"/>
+      <path d="M78 30h44l-6 8H84z"/><rect x="84" y="38" width="32" height="104"/><rect x="88" y="56" width="24" height="66" fill="currentColor" fill-opacity=".1"/><path d="M93 72h14M93 80h10" stroke-opacity=".6"/>
+      <rect x="14" y="140" width="172" height="10"/><path d="M34 140v-6M60 140v-6M140 140v-6M166 140v-6"/><rect x="28" y="116" width="38" height="18" fill="currentColor" fill-opacity=".1"/><rect x="134" y="116" width="38" height="18" fill="currentColor" fill-opacity=".1"/>
+      <path d="M4 150h192" stroke-opacity=".5"/></g></symbol>
+    <symbol id="f-signal" viewBox="0 0 200 160"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round">
+      <path d="M60 150V22M60 28h96"/><path d="M52 150h16"/>
+      <rect x="146" y="30" width="18" height="46" rx="3"/><circle cx="155" cy="41" r="4.5"/><circle cx="155" cy="53" r="4.5" fill="currentColor" fill-opacity=".25"/><circle cx="155" cy="65" r="4.5"/>
+      <path d="M86 28v8M128 28v8"/><rect x="80" y="36" width="54" height="26" fill="currentColor" fill-opacity=".1"/><path d="M88 46h30M88 53h20" stroke-opacity=".6"/>
+      <rect x="26" y="74" width="68" height="40" fill="currentColor" fill-opacity=".1"/><path d="M36 88h40M36 98h26" stroke-opacity=".6"/>
+      <path d="M10 150h180" stroke-opacity=".5"/></g></symbol>
+    <symbol id="f-glow" viewBox="0 0 200 160"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round">
+      <path d="M30 150V70M170 150V70"/><path d="M24 70h152"/>
+      <rect x="28" y="36" width="144" height="30" rx="2" fill="currentColor" fill-opacity=".12"/>
+      <path d="M56 51h88" stroke-opacity=".7"/>
+      <path d="M40 30l-4-6M70 30v-8M100 30v-9M130 30v-8M160 30l4-6" stroke-opacity=".45"/>
+      <rect x="40" y="84" width="40" height="40" stroke-opacity=".6"/><rect x="120" y="84" width="40" height="40" stroke-opacity=".6"/>
+      <rect x="88" y="94" width="24" height="56"/><path d="M40 72h120" stroke-opacity=".3"/>
+      <path d="M10 150h180" stroke-opacity=".5"/></g></symbol>
+    <symbol id="tree" viewBox="0 0 60 160"><g fill="none" stroke="currentColor" stroke-width="1.2"><path d="M30 150V96"/><path d="M30 104c-20 0-26-14-20-26-8-12 4-28 16-24 4-12 22-10 24 2 12 2 14 20 4 26 4 14-8 24-24 22" /></g></symbol>
+    <symbol id="building" viewBox="0 0 120 160"><g fill="none" stroke="currentColor" stroke-width="1"><path d="M10 150V40h70v110M80 150V70h30v80"/><path d="M22 54h12M46 54h12M22 72h12M46 72h12M22 90h12M46 90h12M22 108h12M46 108h12M88 84h14M88 102h14"/></g></symbol>
+  </defs>
+</svg>
+
+<header id="top">
+  <div class="wrap nav">
+    <a href="#home" class="brand" aria-label="Sign-Space home">
+      <img class="em" src="emblem.svg" alt="Sign-Space emblem">
+      <img class="wm" src="wordmark.svg" alt="SIGN-SPACE">
+    </a>
+    <nav aria-label="Main">
+      <a href="#formats">Formats</a>
+      <a href="#approach">Approach</a>
+      <a href="#work">Gallery</a>
+      <a href="#visit">Visit</a>
+      <a class="call js-tel" href="tel:+918240950693">Call Us</a>
+    </nav>
+  </div>
+</header>
+
+<main id="home">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <h1>Outdoor advertising,<br><em>thoughtfully placed.</em></h1>
+        <p class="lead">Hoardings, LED screens, bus shelters, police booths and pole kiosks, planned, installed and maintained by one dedicated team.</p>
+        <div class="actions">
+          <a class="btn solid" href="#enquiry-form">Plan a campaign</a>
+          <a class="btn ghost" href="#formats">See our formats <span>&rarr;</span></a>
+        </div>
+      </div>
+      <div class="arch" aria-hidden="true">
+        <img src="emblem.svg" alt="">
+      </div>
+    </div>
+
+    <div class="wrap street" aria-label="Illustration of a road with hoardings, an LED screen, a bus shelter, a police booth and pole kiosks">
+      <svg viewBox="0 0 1400 230" style="color:var(--wine)">
+        <g style="color:rgba(92,20,32,.28)">
+          <use class="s" href="#building" x="300" y="10" width="120" height="160" style="animation-delay:.1s"/>
+          <use class="s" href="#building" x="1010" y="-10" width="140" height="180" style="animation-delay:.1s"/>
+          <use class="s" href="#tree" x="250" y="40" width="50" height="130" style="animation-delay:.15s"/>
+          <use class="s" href="#tree" x="880" y="40" width="50" height="130" style="animation-delay:.15s"/>
+          <use class="s" href="#tree" x="1330" y="40" width="50" height="130" style="animation-delay:.15s"/>
+        </g>
+        <use class="s" href="#f-hoarding" x="0" y="0" width="250" height="200" style="animation-delay:.3s"/>
+        <use class="s" href="#f-led" x="400" y="40" width="200" height="160" style="animation-delay:.5s"/>
+        <use class="s" href="#f-pole" x="575" y="20" width="150" height="180" style="animation-delay:.65s"/>
+        <use class="s" href="#f-shelter" x="700" y="40" width="200" height="160" style="animation-delay:.8s"/>
+        <use class="s" href="#f-booth" x="915" y="50" width="160" height="150" style="animation-delay:.95s"/>
+        <use class="s" href="#f-unipole" x="1150" y="0" width="230" height="200" style="animation-delay:1.1s"/>
+        <path d="M0 200.5H1400" stroke="rgba(92,20,32,.35)" stroke-width="1"/>
+        <path d="M0 214H1400" stroke="rgba(92,20,32,.18)" stroke-width="1" stroke-dasharray="26 18"/>
+        <g class="s" style="animation-delay:1.3s">
+          <text x="125" y="228" text-anchor="middle">Hoarding</text>
+          <text x="500" y="228" text-anchor="middle">LED</text>
+          <text x="650" y="228" text-anchor="middle">Pole Kiosk</text>
+          <text x="800" y="228" text-anchor="middle">Bus Shelter</text>
+          <text x="995" y="228" text-anchor="middle">Police Booth</text>
+          <text x="1265" y="228" text-anchor="middle">Unipole</text>
+        </g>
+      </svg>
+    </div>
+  </section>
+
+  <section class="statement">
+    <div class="wrap statement-inner">
+      <div class="eyebrow reveal">About us</div>
+      <p class="big reveal">We help brands become part of the everyday view on the road, <em>clear, consistent and in the right place.</em></p>
+    </div>
+  </section>
+
+  <section class="formats" id="formats">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">What we offer</div>
+          <h2>Our formats</h2>
+        </div>
+        <p>Every kind of outdoor space is planned, produced and maintained by our own team. Select a format to see it.</p>
+      </div>
+
+      <div class="formats-grid">
+        <div class="viewer" aria-hidden="true">
+          <div class="arch">
+            <svg viewBox="0 0 200 160" style="color:var(--wine)">
+              <use class="fig on" href="#f-hoarding"/>
+              <use class="fig" href="#f-led"/>
+              <use class="fig" href="#f-fob"/>
+              <use class="fig" href="#f-flyover"/>
+              <use class="fig" href="#f-signal"/>
+              <use class="fig" href="#f-shelter"/>
+              <use class="fig" href="#f-booth"/>
+              <use class="fig" href="#f-pole"/>
+              <use class="fig" href="#f-unipole"/>
+              <use class="fig" href="#f-glow"/>
+            </svg>
+          </div>
+          <div class="count" id="countNow">Hoardings &amp; Billboards</div>
+        </div>
+
+        <div class="index" role="list">
+          <div class="index-item active" role="listitem" tabindex="0">
+            <span class="num">I.</span><h3>Hoardings &amp; Billboards</h3><span class="arrow">+</span>
+            <p class="desc">Large-format boards on main roads, flyovers and junctions. Printed on flex or vinyl, lit for night visibility, sized from compact to landmark.</p>
+            <svg class="mini" viewBox="0 0 200 160" style="color:var(--wine)"><use href="#f-hoarding"/></svg>
+          </div>
+          <div class="index-item" role="listitem" tabindex="0">
+            <span class="num">II.</span><h3>LED &amp; Digital Screens</h3><span class="arrow">+</span>
+            <p class="desc">Bright, moving displays for brands that want motion, multiple creatives in rotation, or quick changes to a campaign without reprinting.</p>
+            <svg class="mini" viewBox="0 0 200 160" style="color:var(--wine)"><use href="#f-led"/></svg>
+          </div>
+          <div class="index-item" role="listitem" tabindex="0">
+            <span class="num">III.</span><h3>Foot Over-Bridges</h3><span class="arrow">+</span>
+            <p class="desc">Long panels on pedestrian bridges, facing traffic from both directions. A wide, elevated canvas over the busiest stretches of road.</p>
+            <svg class="mini" viewBox="0 0 200 160" style="color:var(--wine)"><use href="#f-fob"/></svg>
+          </div>
+          <div class="index-item" role="listitem" tabindex="0">
+            <span class="num">IV.</span><h3>Flyover Pillars &amp; Medians</h3><span class="arrow">+</span>
+            <p class="desc">Wrapped pillars beneath flyovers and boards along road dividers, seen one after another by every vehicle passing through.</p>
+            <svg class="mini" viewBox="0 0 200 160" style="color:var(--wine)"><use href="#f-flyover"/></svg>
+          </div>
+          <div class="index-item" role="listitem" tabindex="0">
+            <span class="num">V.</span><h3>Traffic Signal &amp; Junction Boards</h3><span class="arrow">+</span>
+            <p class="desc">Boards mounted at signals and crossings, read in the moments when traffic stops and attention is on the road ahead.</p>
+            <svg class="mini" viewBox="0 0 200 160" style="color:var(--wine)"><use href="#f-signal"/></svg>
+          </div>
+          <div class="index-item" role="listitem" tabindex="0">
+            <span class="num">VI.</span><h3>Bus Shelters</h3><span class="arrow">+</span>
+            <p class="desc">Eye-level panels where people stand and wait. Long viewing time, close to commuters, and placed along the routes your audience travels.</p>
+            <svg class="mini" viewBox="0 0 200 160" style="color:var(--wine)"><use href="#f-shelter"/></svg>
+          </div>
+          <div class="index-item" role="listitem" tabindex="0">
+            <span class="num">VII.</span><h3>Police Booths &amp; Traffic Kiosks</h3><span class="arrow">+</span>
+            <p class="desc">Branding on traffic police booths at signals and crossings, seen by every vehicle that stops. A trusted, highly visible spot on the street.</p>
+            <svg class="mini" viewBox="0 0 200 160" style="color:var(--wine)"><use href="#f-booth"/></svg>
+          </div>
+          <div class="index-item" role="listitem" tabindex="0">
+            <span class="num">VIII.</span><h3>Pole Kiosks &amp; Lamp-post Panels</h3><span class="arrow">+</span>
+            <p class="desc">Repeated panels along a stretch of road, so the message builds with every pole. Ideal for launches, local stores and neighbourhood reach.</p>
+            <svg class="mini" viewBox="0 0 200 160" style="color:var(--wine)"><use href="#f-pole"/></svg>
+          </div>
+          <div class="index-item" role="listitem" tabindex="0">
+            <span class="num">IX.</span><h3>Unipoles &amp; Gantries</h3><span class="arrow">+</span>
+            <p class="desc">Raised single-pole boards and road-spanning structures that command long stretches of highway and arterial roads.</p>
+            <svg class="mini" viewBox="0 0 200 160" style="color:var(--wine)"><use href="#f-unipole"/></svg>
+          </div>
+          <div class="index-item" role="listitem" tabindex="0">
+            <span class="num">X.</span><h3>Glow Sign Boards &amp; Shop Signage</h3><span class="arrow">+</span>
+            <p class="desc">Backlit boards, ACP fascias and 3D letters for shops, showrooms and offices. Designed, fabricated and installed by our team.</p>
+            <svg class="mini" viewBox="0 0 200 160" style="color:var(--wine)"><use href="#f-glow"/></svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="approach" id="approach">
+    <img class="ghost-em" src="emblem-light.svg" alt="" aria-hidden="true">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">How we work</div>
+          <h2>From brief <em>to the street.</em></h2>
+        </div>
+        <p>A clear, unhurried process, so your campaign goes up on time and stays looking right for as long as it runs.</p>
+      </div>
+      <div class="steps">
+        <div class="step reveal"><div class="dot"></div><span class="n">One</span><h3>Listen</h3><p>We learn who you want to reach, where they move, and what the campaign needs to achieve.</p></div>
+        <div class="step reveal"><div class="dot"></div><span class="n">Two</span><h3>Plan</h3><p>We shortlist sites and formats, share locations and options, and fit the plan to your budget.</p></div>
+        <div class="step reveal"><div class="dot"></div><span class="n">Three</span><h3>Install</h3><p>Printing, fabrication and mounting by our own crews, with photos of every site once it is live.</p></div>
+        <div class="step reveal"><div class="dot"></div><span class="n">Four</span><h3>Maintain</h3><p>Regular checks, lighting and repairs, so your brand looks as good in the last week as on day one.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="gallery" id="work">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">On the ground</div>
+          <h2>Across every format</h2>
+        </div>
+        <p>From busy highways to the shop next door, the same care goes into every site.</p>
+      </div>
+      <div class="gallery-grid">
+        <figure class="tall reveal"><img src="g1.svg" alt="Hoarding above a city road at dusk"></figure>
+        <figure class="tall reveal"><img src="g2.svg" alt="LED screen lit at night above the street"></figure>
+        <figure class="reveal"><img src="g3.svg" alt="Bus shelter with a backlit advertising panel"></figure>
+        <figure class="reveal"><img src="g4.svg" alt="Branded traffic police booth at a junction"></figure>
+        <figure class="reveal"><img src="g5.svg" alt="Foot over-bridge carrying a long advertising panel"></figure>
+        <figure class="reveal"><img src="g6.svg" alt="Shopfront with an illuminated glow sign board"></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="visit">
+    <div class="wrap">
+      <div class="contact-card reveal">
+        <div class="contact-left">
+          <div class="eyebrow">Visit &amp; Call</div>
+          <h2>Let&rsquo;s find<br><em>your space.</em></h2>
+          <div class="detail">
+            <div class="label">Telephone</div>
+            <a class="val phone js-tel js-phone-text" href="tel:+918240950693">+91 8240950693</a>
+          </div>
+          <div class="detail">
+            <div class="label">Office</div>
+            <div class="val">Ground Floor, 29A, 1B, Ramakrishna Samadhi Road<br>Near Rose Banquet, Phoolbagan<br>Kolkata, West Bengal 700054</div>
+          </div>
+          <div class="actions">
+            <a class="btn solid js-tel" href="tel:+918240950693">Call now</a>
+            <a class="btn ghost" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=29A%2C%201B%2C%20Ramakrishna%20Samadhi%20Road%2C%20Phoolbagan%2C%20Kolkata%20700054">Get directions <span>&rarr;</span></a>
+          </div>
+        </div>
+        <div class="contact-right" id="enquiry-form">
+          <h3>Send an enquiry</h3>
+          <p>Tell us a little about your campaign and we&rsquo;ll reply on WhatsApp.</p>
+          <form id="enquiry">
+            <div class="field"><label for="n">Your name</label><input id="n" required autocomplete="name"></div>
+            <div class="field"><label for="c">Company</label><input id="c" autocomplete="organization"></div>
+            <div class="field"><label for="f">Format of interest</label>
+              <select id="f">
+                <option>Not sure yet</option><option>Hoardings &amp; Billboards</option><option>LED &amp; Digital Screens</option><option>Foot Over-Bridges</option><option>Flyover Pillars &amp; Medians</option><option>Traffic Signal &amp; Junction Boards</option><option>Bus Shelters</option><option>Police Booths &amp; Traffic Kiosks</option><option>Pole Kiosks &amp; Lamp-post Panels</option><option>Unipoles &amp; Gantries</option><option>Glow Sign Boards &amp; Shop Signage</option>
+              </select></div>
+            <div class="field"><label for="m">Areas or details</label><textarea id="m" placeholder="Locations, duration, any dates"></textarea></div>
+            <a class="btn solid" id="sendWa" href="#" target="_blank" rel="noopener">Send on WhatsApp</a>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <img class="wm" src="wordmark-light.svg" alt="SIGN-SPACE">
+      <nav aria-label="Footer"><a href="#formats">Formats</a><a href="#approach">Approach</a><a href="#work">Gallery</a><a href="#visit">Visit</a></nav>
+    </div>
+    <div class="foot-meta">
+      <span>&copy; <span id="yr">2026</span> Sign-Space &middot; sign-space.com</span>
+      <span><a class="js-tel js-phone-text" href="tel:+918240950693">+91 8240950693</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  /* Edit this one line to change the phone number everywhere on the page */
+  var PHONE = "+91 8240950693";
+
+  (function(){
+    var digits = PHONE.replace(/[^0-9a-z]/gi,"");
+    document.querySelectorAll(".js-tel").forEach(function(a){ a.href = "tel:+" + digits; });
+    document.querySelectorAll(".js-phone-text").forEach(function(a){ a.textContent = PHONE; });
+    document.getElementById("yr").textContent = new Date().getFullYear();
+
+    // header on scroll
+    var h = document.getElementById("top");
+    var onScroll = function(){ h.classList.toggle("scrolled", window.scrollY > 20); };
+    window.addEventListener("scroll", onScroll, {passive:true}); onScroll();
+
+    // formats index
+    var items = [].slice.call(document.querySelectorAll(".index-item"));
+    var figs = [].slice.call(document.querySelectorAll(".viewer .fig"));
+    function select(i){
+      items.forEach(function(el,j){ el.classList.toggle("active", i===j); });
+      figs.forEach(function(el,j){ el.classList.toggle("on", i===j); });
+      document.getElementById("countNow").innerHTML = items[i].querySelector("h3").innerHTML;
+    }
+    var fine = window.matchMedia("(hover:hover)").matches;
+    items.forEach(function(el,i){
+      el.addEventListener("click", function(){ select(i); });
+      el.addEventListener("keydown", function(e){ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); select(i);} });
+      if (fine) el.addEventListener("mouseenter", function(){ select(i); });
+    });
+
+    // WhatsApp enquiry
+    var wa = document.getElementById("sendWa");
+    function buildWa(){
+      var v = function(id){ return document.getElementById(id).value.trim(); };
+      var msg = "Hello Sign-Space,\n\nName: " + (v("n")||"-") + "\nCompany: " + (v("c")||"-") +
+                "\nFormat: " + v("f") + "\nDetails: " + (v("m")||"-");
+      wa.href = "https://wa.me/" + digits + "?text=" + encodeURIComponent(msg);
+    }
+    document.getElementById("enquiry").addEventListener("input", buildWa);
+    document.getElementById("enquiry").addEventListener("submit", function(e){ e.preventDefault(); });
+    buildWa();
+
+    // reveal on scroll
+    if ("IntersectionObserver" in window){
+      var io = new IntersectionObserver(function(es){
+        es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target);} });
+      }, {threshold:.15});
+      document.querySelectorAll(".reveal").forEach(function(el){ io.observe(el); });
+    } else {
+      document.querySelectorAll(".reveal").forEach(function(el){ el.classList.add("in"); });
+    }
+  })();
+</script>
+</body>
+</html>
