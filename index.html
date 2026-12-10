@@ -151,10 +151,17 @@
 
   /* Gallery */
   .gallery{padding:120px 0 0}
-  .gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-  .gallery-grid figure{margin:0;border-radius:var(--r);overflow:hidden;aspect-ratio:4/5;background:var(--soft)}
-  .gallery-grid img{width:100%;height:100%;object-fit:cover;transition:transform 1s ease}
-  .gallery-grid figure:hover img{transform:scale(1.04)}
+  /* Full-bleed collage: edge to edge, no gaps, mixed sizes */
+  .gallery-grid{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:clamp(110px,15vw,240px)}
+  .gallery-grid figure{margin:0;overflow:hidden;background:var(--soft)}
+  .gallery-grid img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s ease}
+  .gallery-grid figure:hover img{transform:scale(1.05)}
+  .gallery-grid .a{grid-column:1/6;grid-row:1/4}
+  .gallery-grid .b{grid-column:6/10;grid-row:1/3}
+  .gallery-grid .c{grid-column:10/13;grid-row:1/4}
+  .gallery-grid .d{grid-column:6/10;grid-row:3/6}
+  .gallery-grid .e{grid-column:1/6;grid-row:4/6}
+  .gallery-grid .f{grid-column:10/13;grid-row:4/6}
 
   /* Contact */
   .contact{padding:120px 0}
@@ -176,11 +183,15 @@
   .form .btn{margin-top:6px;width:100%}
 
   /* Footer */
-  footer{border-top:1px solid var(--line);padding:40px 0}
-  .foot{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;font-size:.86rem;color:var(--muted)}
-  .foot img{height:30px;width:auto}
-  .foot nav{display:flex;gap:26px}
-  .foot a:hover{color:var(--ink)}
+  footer{border-top:1px solid var(--line);padding:64px 0 32px;font-size:.9rem;color:var(--muted)}
+  .foot{display:flex;justify-content:space-between;align-items:flex-start;gap:48px;flex-wrap:wrap}
+  .foot-info img{height:40px;width:auto;margin-bottom:20px}
+  .foot address{font-style:normal;line-height:1.7;max-width:340px}
+  .foot-map{display:flex;flex-direction:column;gap:8px;min-width:160px}
+  .foot-map .label{margin-bottom:6px}
+  .foot a{transition:color .2s}
+  .foot a:hover{color:var(--wine)}
+  .legal{margin-top:48px;padding-top:24px;border-top:1px solid var(--line);font-size:.82rem}
 
   .reveal{opacity:0;transform:translateY(18px);transition:opacity .9s ease,transform .9s ease}
   .reveal.in{opacity:1;transform:none}
@@ -196,7 +207,13 @@
     .card{flex:0 0 min(300px,72vw);scroll-snap-align:start}
     .viz-grid{grid-template-columns:1fr}
     .steps{grid-template-columns:1fr 1fr}
-    .gallery-grid{grid-template-columns:1fr 1fr}
+    .gallery-grid{grid-template-columns:1fr 1fr;grid-auto-rows:38vw}
+    .gallery-grid .a{grid-column:1/3;grid-row:1/3}
+    .gallery-grid .b{grid-column:1/2;grid-row:3/4}
+    .gallery-grid .c{grid-column:2/3;grid-row:3/4}
+    .gallery-grid .d{grid-column:1/2;grid-row:4/6}
+    .gallery-grid .e{grid-column:2/3;grid-row:4/5}
+    .gallery-grid .f{grid-column:2/3;grid-row:5/6}
     .contact-grid{grid-template-columns:1fr;gap:50px}
   }
   @media (max-width:640px){
@@ -205,7 +222,6 @@
     .mapbox{height:380px}
     .hero{padding:140px 0 80px}
     .steps{grid-template-columns:1fr}
-    .gallery-grid{grid-template-columns:1fr}
     .form{padding:24px}
     .viz,.contact{padding:80px 0}
   }
@@ -301,15 +317,16 @@
       <div class="head reveal">
         <h2>Our <em>work.</em></h2>
       </div>
-      <!-- To add your own work: replace the src of an image below, or copy a <figure> line. -->
-      <div class="gallery-grid">
-        <figure class="reveal"><img src="g1.svg" alt="Hoarding above a city road at dusk"></figure>
-        <figure class="reveal"><img src="g2.svg" alt="LED screen lit at night above the street"></figure>
-        <figure class="reveal"><img src="g3.svg" alt="Bus shelter with a backlit advertising panel"></figure>
-        <figure class="reveal"><img src="g4.svg" alt="Branded traffic police booth at a junction"></figure>
-        <figure class="reveal"><img src="g5.svg" alt="Foot over-bridge carrying a long advertising panel"></figure>
-        <figure class="reveal"><img src="g6.svg" alt="Shopfront with an illuminated glow sign board"></figure>
-      </div>
+    </div>
+    <!-- Full-bleed collage. To use your own photos, replace the src of each image below.
+         Each figure's size is set by its class (a, b, c, d, e, f) in the CSS. Photos are cropped to fit. -->
+    <div class="gallery-grid">
+      <figure class="a"><img src="g1.svg" alt="Hoarding above a city road at dusk"></figure>
+      <figure class="b"><img src="g2.svg" alt="LED screen lit at night above the street"></figure>
+      <figure class="c"><img src="g3.svg" alt="Bus shelter with a backlit advertising panel"></figure>
+      <figure class="d"><img src="g4.svg" alt="Branded traffic police booth at a junction"></figure>
+      <figure class="e"><img src="g5.svg" alt="Foot over-bridge carrying a long advertising panel"></figure>
+      <figure class="f"><img src="g6.svg" alt="Shopfront with an illuminated glow sign board"></figure>
     </div>
   </section>
 
@@ -319,6 +336,7 @@
         <span class="label">Visit &amp; call</span>
         <h2>Let&rsquo;s find <em>your space.</em></h2>
         <div class="detail"><div class="label">Telephone</div><div class="val phone"><a href="tel:+918013466432">+91 80134 66432</a> / <a href="tel:+918240950693">82409 50693</a></div></div>
+        <div class="detail"><div class="label">Email</div><div class="val"><a href="mailto:contact@signspacemedia.com">contact@signspacemedia.com</a></div></div>
         <div class="detail"><div class="label">Office</div><div class="val">Ground Floor, 29A, 1B, Ramakrishna Samadhi Road<br>Near Rose Banquet, Phoolbagan<br>Kolkata, West Bengal 700054</div></div>
         <div class="actions">
           <a class="btn solid js-tel" href="tel:+918240950693">Call now</a>
@@ -341,10 +359,27 @@
 </main>
 
 <footer>
-  <div class="wrap foot">
-    <img src="logo.svg" alt="Sign Space media">
-    <nav aria-label="Footer"><a href="#places">Our sites</a><a href="#visualise">Visualise</a><a href="#work">Work</a><a href="#visit">Contact</a></nav>
-    <span>&copy; <span id="yr">2026</span> Sign-Space &middot; <a class="js-tel js-phone-text" href="tel:+918240950693">+91 8240950693</a></span>
+  <div class="wrap">
+    <div class="foot">
+      <div class="foot-info">
+        <img src="logo.svg" alt="Sign Space media">
+        <address>
+          <a href="tel:+918013466432">+91 80134 66432</a> / <a href="tel:+918240950693">82409 50693</a><br>
+          <a href="mailto:contact@signspacemedia.com">contact@signspacemedia.com</a><br>
+          Ground Floor, 29A, 1B, Ramakrishna Samadhi Road, Phoolbagan, Kolkata 700054
+        </address>
+      </div>
+      <nav class="foot-map" aria-label="Page map">
+        <span class="label">Page map</span>
+        <a href="#home">Home</a>
+        <a href="#places">Our sites</a>
+        <a href="#visualise">Visualise your site</a>
+        <a href="#approach">Process</a>
+        <a href="#work">Our work</a>
+        <a href="#visit">Contact</a>
+      </nav>
+    </div>
+    <p class="legal">&copy; <span id="yr">2026</span> Signspace Media&trade;. All rights reserved.</p>
   </div>
 </footer>
 
