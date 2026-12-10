@@ -47,12 +47,19 @@
   .nav .btn{padding:9px 18px;opacity:1!important;color:#fff!important}
 
   /* Hero */
-  .hero{padding:170px 0 100px}
-  .hero-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:60px;align-items:center}
-  .hero h1{font-size:clamp(2.4rem,4.6vw,4.2rem);max-width:20ch}
-  .hero p.lead{max-width:440px;color:var(--muted);font-size:1.05rem;margin-top:28px}
+  .hero{position:relative;display:flex;align-items:center;min-height:min(92vh,820px);padding:150px 0 100px;overflow:hidden;background:#2a0f14 center/cover no-repeat url("media/hero-poster.jpg");color:#fff}
+  .hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(35,8,13,.8) 0%,rgba(35,8,13,.5) 55%,rgba(35,8,13,.6) 100%)}
+  .hero-grid{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:60px;align-items:center}
+  .hero h1{font-size:clamp(2.4rem,4.6vw,4.2rem);max-width:20ch;color:#fff}
+  .hero h1 em{color:#F2CFC5}
+  .hero p.lead{max-width:440px;color:rgba(255,255,255,.82);font-size:1.05rem;margin-top:28px}
   .hero-logo{display:flex;justify-content:flex-end}
-  .hero-logo img{width:min(100%,360px);height:auto}
+  .hero-logo img{width:min(100%,360px);height:auto;filter:brightness(0) invert(1)}
+  /* header over the hero video */
+  header.on-dark .brand .logo{filter:brightness(0) invert(1)}
+  header.on-dark .nav nav a:not(.btn){color:#fff;opacity:.85}
+  header.on-dark .nav .btn{background:#fff;color:var(--wine)!important}
   .actions{display:flex;gap:12px;flex-wrap:wrap}
 
   /* Section heads */
@@ -61,7 +68,8 @@
   .head p{max-width:380px;color:var(--muted)}
 
   /* Map */
-  .places{padding:0 0 120px}
+  .divider{border:0;border-top:1px solid var(--line-strong);margin:0}
+  .places{padding:100px 0 120px}
   .chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:22px;scrollbar-width:none}
   .chips::-webkit-scrollbar{display:none}
   .chip{flex:none;padding:9px 18px;border:1px solid var(--line-strong);border-radius:999px;font-size:.88rem;color:var(--ink);transition:all .2s;background:#fff}
@@ -221,6 +229,9 @@
 
 <main id="home">
   <section class="hero">
+    <video class="hero-video" id="heroVideo" autoplay muted loop playsinline preload="metadata" poster="media/hero-poster.jpg" aria-hidden="true" tabindex="-1">
+      <source src="media/hero.mp4" type="video/mp4">
+    </video>
     <div class="wrap hero-grid">
       <div>
         <h1>Outdoor advertising, <em>thoughtfully placed.</em></h1>
@@ -234,7 +245,6 @@
     <div class="wrap">
       <div class="head reveal">
         <h2>Find your <em>space.</em></h2>
-        <p>Explore our media across the city. Hover a pin to see the site, or pick one from the list.</p>
       </div>
       <div class="chips" id="chips" role="tablist" aria-label="Filter by media type"></div>
       <div class="explorer">
@@ -280,7 +290,7 @@
       <div class="steps">
         <div class="step reveal"><span class="n">01</span><h3>Listen</h3><p>Who you want to reach, where they move, and what the campaign needs to do.</p></div>
         <div class="step reveal"><span class="n">02</span><h3>Plan</h3><p>A shortlist of sites and formats that fits your budget.</p></div>
-        <div class="step reveal"><span class="n">03</span><h3>Install</h3><p>Printing and mounting by our own crews, with photos of every live site.</p></div>
+        <div class="step reveal"><span class="n">03</span><h3>Install</h3><p>We handle everything and the sites go live. You never have to worry.</p></div>
         <div class="step reveal"><span class="n">04</span><h3>Maintain</h3><p>Regular checks and repairs, so day ninety looks like day one.</p></div>
       </div>
     </div>
@@ -290,7 +300,6 @@
     <div class="wrap">
       <div class="head reveal">
         <h2>Our <em>work.</em></h2>
-        <p>From busy highways to the shop next door, the same care goes into every site.</p>
       </div>
       <!-- To add your own work: replace the src of an image below, or copy a <figure> line. -->
       <div class="gallery-grid">
@@ -309,7 +318,7 @@
       <div class="reveal">
         <span class="label">Visit &amp; call</span>
         <h2>Let&rsquo;s find <em>your space.</em></h2>
-        <div class="detail"><div class="label">Telephone</div><a class="val phone js-tel js-phone-text" href="tel:+918240950693">+91 8240950693</a></div>
+        <div class="detail"><div class="label">Telephone</div><div class="val phone"><a href="tel:+918013466432">+91 80134 66432</a> / <a href="tel:+918240950693">82409 50693</a></div></div>
         <div class="detail"><div class="label">Office</div><div class="val">Ground Floor, 29A, 1B, Ramakrishna Samadhi Road<br>Near Rose Banquet, Phoolbagan<br>Kolkata, West Bengal 700054</div></div>
         <div class="actions">
           <a class="btn solid js-tel" href="tel:+918240950693">Call now</a>
@@ -518,7 +527,12 @@
     document.getElementById("yr").textContent = new Date().getFullYear();
 
     var h = document.getElementById("top");
-    var onScroll = function(){ h.classList.toggle("scrolled", window.scrollY > 20); };
+    var onScroll = function(){ var s = window.scrollY > 20; h.classList.toggle("scrolled", s); h.classList.toggle("on-dark", !s); };
+
+    // hero video: respect reduced-motion and data-saver, show the poster instead
+    var hv = document.getElementById("heroVideo");
+    var saver = navigator.connection && navigator.connection.saveData;
+    if (hv && (window.matchMedia("(prefers-reduced-motion:reduce)").matches || saver)){ hv.removeAttribute("autoplay"); hv.pause(); hv.style.display = "none"; }
     window.addEventListener("scroll", onScroll, {passive:true}); onScroll();
 
     function build(){
